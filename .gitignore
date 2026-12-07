@@ -1,2 +1,6 @@
 # Stray screenshots
 Screenshot_*
+
+# Build & dependencies
+node_modules/
+dist/

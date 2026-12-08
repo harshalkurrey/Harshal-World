@@ -444,7 +444,7 @@ function SpaceWorldScene({
       <SpaceArenaDecor />
 
       {/* Speed Streaks */}
-      <instancedMesh ref={starsInstRef} args={[null, null, engineRef.current?.stars.length || 42]}>
+      <instancedMesh ref={starsInstRef} args={[null, null, engineRef.current?.engine?.stars?.length || 42]}>
         <boxGeometry args={[1, 1, 1]} />
         <meshStandardMaterial color="#cbd5e1" emissive="#8b5cf6" emissiveIntensity={0.22} roughness={0.4} />
       </instancedMesh>

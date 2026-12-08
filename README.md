@@ -6,7 +6,8 @@
 
 **A Clean-Sport White-Studio 3D Browser Arcade Hub featuring 10 Real-Time WebGL Games**
 
-[![Live Demo](https://img.shields.io/badge/🚀_LAUNCH_ARCADE-harshalkurrey.github.io-7C3AED?style=for-the-badge&logoColor=white)](https://harshalkurrey.github.io/Harshal-World/)
+[![Live on Vercel](https://img.shields.io/badge/▲_PLAY_ON_VERCEL-harshal--world.vercel.app-0F172A?style=for-the-badge&logo=vercel&logoColor=white)](https://harshal-world.vercel.app/)
+[![GitHub Pages](https://img.shields.io/badge/🚀_GITHUB_PAGES-harshalkurrey.github.io-7C3AED?style=for-the-badge&logoColor=white)](https://harshalkurrey.github.io/Harshal-World/)
 [![GitHub Actions Deploy](https://img.shields.io/badge/CI%2FCD-GitHub_Pages-0891B2?style=for-the-badge&logo=githubactions&logoColor=white)](./.github/workflows/deploy.yml)
 [![MIT License](https://img.shields.io/badge/License-MIT-059669?style=for-the-badge)](./LICENSE)
 
@@ -166,11 +167,12 @@ npm run preview
 
 ---
 
-## 🚀 GitHub Pages Deployment
+## 🚀 Live Deployments
 
-Pushing to `main` triggers [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml), which installs dependencies cleanly (`npm ci`), builds the production bundle (`npm run build`), uploads `./dist`, and publishes to **GitHub Pages**:
+- **▲ Vercel Production (Live):** https://harshal-world.vercel.app/
+- **🌐 GitHub Pages (CI/CD via [`.github/workflows/deploy.yml`](./.github/workflows/deploy.yml)):** https://harshalkurrey.github.io/Harshal-World/
 
-🌐 **Production URL:** https://harshalkurrey.github.io/Harshal-World/
+Pushing to `main` automatically deploys the updated Vite bundle to Vercel and runs `.github/workflows/deploy.yml` for GitHub Pages (`npm ci` → `npm run build` → `./dist`).
 
 ---
 
@@ -178,6 +180,16 @@ Pushing to `main` triggers [`.github/workflows/deploy.yml`](./.github/workflows/
 
 Distributed under the **MIT License**. See [LICENSE](./LICENSE) for full details.
 
+---
+
 <div align="center">
-  <sub>Built with ❤️, React Three Fiber & White-Studio 3D craft by Harshal</sub>
+
+### ⚡ Open Harshal World Live
+
+[![Open Live on Vercel](https://img.shields.io/badge/▲_OPEN_LIVE_APP-harshal--world.vercel.app-7C3AED?style=for-the-badge&logo=vercel&logoColor=white)](https://harshal-world.vercel.app/)
+
+🔗 **Direct Vercel Live Link:** https://harshal-world.vercel.app/
+
+<sub>Built with ❤️, React Three Fiber & White-Studio 3D craft by Harshal</sub>
+
 </div>

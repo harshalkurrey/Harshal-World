@@ -10,6 +10,9 @@ export const DEFAULT_BEST_SCORES = {
   dino: 0,
   zombie: 0,
   snake: 0,
+  cricket: 0,
+  racing: 0,
+  subway: 0,
 };
 
 export const DEFAULT_DAILY_CHALLENGE = {

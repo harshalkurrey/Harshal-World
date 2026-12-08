@@ -172,6 +172,7 @@ export default function ZombieHUD({
           </div>
 
           <div
+            className="zombie-radar-circle"
             style={{
               width: '74px',
               height: '74px',
@@ -262,6 +263,7 @@ export default function ZombieHUD({
       {/* Focused Single-Card Tutorial Tracker (ONLY visible during Level 0 Tutorial) */}
       {isTutorial && !levelMenuOpen && !tutorialDone && (
         <div
+          className="zombie-tutorial-card"
           style={{
             position: 'absolute',
             bottom: '16px',

@@ -35,6 +35,7 @@
   html, body, #root {
     width: 100%;
     height: 100%;
+    height: 100dvh;
     overflow: hidden;
   }
 
@@ -42,6 +43,7 @@
     background: #ffffff;
     color: var(--text);
     font-family: var(--font-body);
+    -webkit-tap-highlight-color: transparent;
   }
 
   canvas {
@@ -281,6 +283,15 @@
 .banner-zombie::after { content: '\1fa78'; position: absolute; font-size: 1.5rem; bottom: 8px; left: 10px; opacity: .5; }
 .banner-snake { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); color: #0f172a; font-size: 3rem; }
 .banner-snake::after { content: "🍎"; position: absolute; bottom: 10px; right: 14px; font-size: 1.5rem; opacity: 0.9; }
+.banner-cricket { background: linear-gradient(135deg, #e0f2fe 0%, #ecfdf5 100%); color: #0f172a; }
+.banner-cricket::before { content: '🏏 🏟️'; position: absolute; font-size: 1rem; top: 8px; left: 10px; opacity: .7; }
+.banner-cricket::after { content: '6️⃣'; position: absolute; font-size: 1.3rem; bottom: 8px; right: 12px; opacity: .65; }
+.banner-racing { background: linear-gradient(135deg, #fdf2f8 0%, #ede9fe 100%); color: #0f172a; }
+.banner-racing::before { content: '🏁 ⚡'; position: absolute; font-size: 1rem; top: 8px; left: 10px; opacity: .75; }
+.banner-racing::after { content: '🔥'; position: absolute; font-size: 1.4rem; bottom: 8px; right: 12px; opacity: .65; }
+.banner-subway { background: linear-gradient(135deg, #fef3c7 0%, #e0f2fe 100%); color: #0f172a; }
+.banner-subway::before { content: '🚇 🪙'; position: absolute; font-size: 1rem; top: 8px; left: 10px; opacity: .8; }
+.banner-subway::after { content: '⚡'; position: absolute; font-size: 1.4rem; bottom: 8px; right: 12px; opacity: .7; }
 
 .game-card-info { padding: 1.05rem; }
 .game-name { font-family: var(--font-display); font-size: .92rem; font-weight: 800; margin-bottom: .35rem; color: #0f172a !important; }
@@ -335,8 +346,17 @@
 .close-btn:hover { color: var(--red); }
 
 /* GAME SCREEN (WHITE STUDIO ARENA) */
-#game-screen { flex-direction: column; align-items: stretch; justify-content: flex-start; z-index: 30; background: #ffffff; }
-.game-hud { display: flex; align-items: center; gap: 1rem; padding: .7rem 1.5rem; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(15,23,42,0.1); backdrop-filter: blur(12px); flex-shrink: 0; box-shadow: 0 4px 16px rgba(15,23,42,0.05); }
+#game-screen {
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  z-index: 30;
+  background: #ffffff;
+  overscroll-behavior: none;
+  height: 100%;
+  height: 100dvh;
+}
+.game-hud { display: flex; align-items: center; gap: 1rem; padding: calc(.65rem + env(safe-area-inset-top, 0px)) 1.5rem .65rem; background: rgba(255, 255, 255, 0.94); border-bottom: 1px solid rgba(15,23,42,0.1); backdrop-filter: blur(12px); flex-shrink: 0; box-shadow: 0 4px 16px rgba(15,23,42,0.05); min-width: 0; }
 .hud-back { background: #ffffff; border: 1px solid rgba(15,23,42,0.15); border-radius: 10px; color: var(--text); padding: .4rem .8rem; cursor: pointer; font-size: .8rem; font-weight: 800; transition: all .2s; font-family: var(--font-body); box-shadow: 0 3px 0 #e2e8f0; }
 .hud-back:hover { border-color: var(--red); color: var(--red); }
 .hud-game-name { font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: var(--purple); }
@@ -385,7 +405,10 @@
 .mobile-controls.active { display: block !important; }
 .hide-desktop { display: none; }
 
-@media(min-width: 769px) {
+@media (min-width: 769px) and (pointer: fine) {
+  .mobile-controls.active { display: none !important; }
+}
+@media (min-width: 1181px) {
   .mobile-controls.active { display: none !important; }
 }
 
@@ -424,25 +447,82 @@
 .fire-btn { position: absolute; bottom: 20px; right: 20px; width: 70px; height: 70px; background: #fdf2f8; border: 2px solid rgba(219,39,119,0.55); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; cursor: pointer; z-index: 5; transition: all .2s; box-shadow: 0 8px 20px rgba(219,39,119,0.2); }
 .fire-btn:active { background: #db2777; transform: scale(.95); }
 
+@media(max-width: 1024px) {
+  .hub-content { padding: 1.25rem 1.25rem 2.4rem; }
+  .hero-modern { padding: 1.65rem; gap: 1.4rem; }
+  .hero-modern-right { height: 270px; }
+  .games-grid { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1.15rem; }
+  .hub-bottom { gap: 1.15rem; }
+  .zombie-tutorial-card { bottom: auto !important; top: 92px; padding: 9px 14px !important; }
+}
+
 @media(max-width: 768px) {
   .hide-desktop { display: flex; }
   .hub-bottom { grid-template-columns: 1fr; }
-  .games-grid { grid-template-columns: repeat(auto-fit, minmax(160px, 280px)); }
+  .games-grid { grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 1rem; }
   .hero { flex-wrap: wrap; }
   .hero-stats { flex-direction: row; align-items: center; }
-  .navbar { padding: .6rem .8rem; flex-wrap: wrap; gap: .4rem .5rem; }
+  .navbar { padding: calc(.55rem + env(safe-area-inset-top, 0px)) .8rem .55rem; flex-wrap: wrap; gap: .4rem .5rem; }
   .nav-logo { font-size: .88rem; flex: 1 1 auto; order: 1; }
   .nav-logo img { width: 22px !important; height: 22px !important; margin-right: 4px !important; }
-  .nav-btn { order: 2; padding: .25rem .5rem; font-size: .78rem; }
+  .nav-btn { order: 2; padding: .28rem .55rem; font-size: .78rem; }
   .nav-greeting { order: 3; font-size: .76rem; padding: 2px 8px; }
-  .nav-best { order: 4; font-size: .65rem; margin-left: auto; }
+  .nav-best { order: 4; font-size: .68rem; margin-left: auto; }
   .hub-controls { flex-direction: column; align-items: stretch; gap: 1rem; }
   .search-wrapper { max-width: 100%; min-width: auto; }
   .spin-to-play-btn { width: 100%; font-size: .9rem; padding: .7rem 1.5rem; }
   .daily-challenge-content { flex-wrap: wrap; gap: 1rem; }
+  .tutorial-overlay { overflow-y: auto; justify-content: flex-start; padding: 1.25rem; }
+  .tutorial-grid { grid-template-columns: 1fr 1fr; }
+  .game-hud { gap: .55rem; padding: calc(.5rem + env(safe-area-inset-top, 0px)) .75rem .5rem; }
+  .hud-game-name { font-size: .84rem; max-width: 140px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .hud-lives { font-size: .84rem; }
+  .hud-right { gap: .45rem; }
+  .zombie-radar-circle { width: 58px !important; height: 58px !important; }
 }
+
 @media(max-width: 640px) {
+  .hub-content { padding: .95rem .85rem calc(2rem + env(safe-area-inset-bottom, 0px)); }
+  .hero-modern { padding: 1.15rem; border-radius: 20px; gap: 1.05rem; margin-bottom: 1.4rem; }
+  .hero-modern-right { height: 215px; border-radius: 16px; }
+  .hero-avatar { width: 62px; height: 62px; }
+  .hero-stats-inline { gap: 0.45rem; }
+  .stat-chip { padding: .48rem .35rem; font-size: .66rem; border-radius: 11px; }
+  .stat-chip strong { font-size: .92rem; }
+  .games-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem; }
+  .game-banner { height: 100px; font-size: 2.6rem; }
+  .game-card-info { padding: 0.85rem; }
+  .daily-challenge-card, .leaderboard-card, .stats-card, .achievements-card { padding: 1.1rem; border-radius: 18px; }
+  .achievements-grid { grid-template-columns: 1fr; }
+  .entry-card { padding: 1.6rem 1.25rem; width: 94vw; }
+  .avatar-grid { grid-template-columns: repeat(4, 1fr); }
+  .level-cards { gap: 0.75rem; }
+  .level-card { width: min(162px, 44vw); padding: 1.2rem .8rem; }
+  .spin-container { padding: 1.35rem 1rem; gap: 1.15rem; width: 94vw; }
+  .spin-result-card { padding: 2rem 1.25rem 1.4rem; width: 94vw; }
   .tutorial-grid { grid-template-columns: 1fr; }
+  .overlay-title { font-size: 1.55rem; text-align: center; padding: 0 12px; }
+  .overlay-score { font-size: 1.18rem; }
+  .hud-logo-img, .hud-score-label { display: none; }
+  .hud-back { padding: .34rem .58rem; font-size: .74rem; white-space: nowrap; }
+  .hud-game-name { font-size: .76rem; max-width: 96px; }
+  .hud-score { font-size: .95rem; }
+  .hud-lives { font-size: .76rem; white-space: nowrap; }
+  .hud-combo { font-size: .7rem; }
+  .dpad { grid-template-columns: 44px 44px 44px; grid-template-rows: 44px 44px 44px; left: 10px; bottom: 10px; }
+  .dpad-btn { font-size: 1.05rem; border-radius: 10px; }
+  .space-slider-wrap { bottom: 92px; width: 88%; }
+  .space-bottom-row { left: 10px; bottom: 12px; gap: 7px; }
+  .mobile-btn-lg { width: 52px; height: 52px; font-size: 1.25rem; }
+  .mobile-btn-bomb { width: 48px; height: 48px; font-size: 1.2rem; }
+  .fire-btn { width: 58px; height: 58px; font-size: 1.35rem; right: 12px; bottom: 12px; }
+  .zombie-radar-circle { width: 48px !important; height: 48px !important; }
+}
+
+@media(max-width: 420px) {
+  .games-grid { grid-template-columns: 1fr; }
+  .hud-game-name { display: none; }
+  .sub-hs-bar-wrap { top: 48px; }
 }
 
 /* Floating popup */
@@ -519,14 +599,18 @@ img.emoji { height: 1.15em; width: 1.15em; margin: 0 .06em; vertical-align: -0.1
 .achievement-item.locked .achievement-name { color: var(--text2); }
 
 /* ACHIEVEMENT TOAST */
-.achievement-toast { background: #ffffff; border: 2px solid var(--purple); border-radius: 14px; padding: 1rem 1.5rem; display: flex; align-items: center; gap: 1rem; box-shadow: 0 14px 32px rgba(124,58,237,0.22); animation: toastSlideIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-.achievement-toast.hide { animation: toastSlideOut 0.5s ease-in forwards; }
-.toast-icon { font-size: 2.2rem; }
-.toast-content { display: flex; flex-direction: column; gap: 0.2rem; }
-.toast-title { font-family: var(--font-display); font-size: 0.75rem; color: var(--purple); text-transform: uppercase; letter-spacing: 1px; font-weight: 800; }
-.toast-name { font-family: var(--font-display); font-size: 1rem; font-weight: 800; color: #0f172a; }
-@keyframes toastSlideIn { from { opacity: 0; transform: translateX(100%) scale(0.9); } to { opacity: 1; transform: translateX(0) scale(1); } }
-@keyframes toastSlideOut { from { opacity: 1; transform: translateX(0) scale(1); } to { opacity: 0; transform: translateX(100%) scale(0.9); } }
+.achievement-toast { position: relative; pointer-events: auto; background: #ffffff; border: 1.5px solid var(--purple); border-radius: 14px; padding: 0.78rem 1rem; display: flex; align-items: center; gap: 0.85rem; min-width: 245px; max-width: 310px; box-shadow: 0 12px 28px rgba(15,23,42,0.14); animation: toastSlideIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+.achievement-toast.hide { animation: toastSlideOut 0.35s ease-in forwards; pointer-events: none; }
+.toast-icon { font-size: 1.75rem; flex-shrink: 0; line-height: 1; }
+.toast-content { display: flex; flex-direction: column; gap: 0.15rem; flex: 1; min-width: 0; }
+.toast-title { font-family: var(--font-display); font-size: 0.68rem; color: var(--purple); text-transform: uppercase; letter-spacing: 0.9px; font-weight: 800; }
+.toast-name { font-family: var(--font-display); font-size: 0.9rem; font-weight: 800; color: #0f172a; }
+.toast-close-btn { pointer-events: auto; border: 1px solid rgba(15,23,42,0.14); background: #f8fafc; color: #475569; width: 24px; height: 24px; border-radius: 50%; font-size: 0.72rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.16s ease; }
+.toast-close-btn:hover { background: #ef4444; color: #ffffff; border-color: #ef4444; }
+.toast-clear-all { pointer-events: auto; border: 1.5px solid #0f172a; background: #0f172a; color: #ffffff; padding: 4px 12px; border-radius: 999px; font-family: var(--font-display); font-size: 0.68rem; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(15,23,42,0.18); transition: transform 0.15s ease, background 0.15s ease; }
+.toast-clear-all:hover { background: #dc2626; border-color: #dc2626; transform: translateY(-1px); }
+@keyframes toastSlideIn { from { opacity: 0; transform: translateX(100%) scale(0.92); } to { opacity: 1; transform: translateX(0) scale(1); } }
+@keyframes toastSlideOut { from { opacity: 1; transform: translateX(0) scale(1); } to { opacity: 0; transform: translateX(100%) scale(0.92); } }
 
 /* ====================== PURE WHITE MULTI-THEME ACCENTS ====================== */
 body.theme-sea {
@@ -798,4 +882,1255 @@ body.theme-pixel .logo-title {
     padding: 5px 10px;
     font-size: 0.65rem;
   }
+}
+
+/* ======================================================
+   CRICKET 3D — INTERNATIONAL TV BROADCAST OVERLAY UI
+   ====================================================== */
+@keyframes cricLivePulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.35; transform: scale(0.8); }
+}
+
+@keyframes cricStingerIn {
+  0% { opacity: 0; transform: translate(-50%, -18px) skewX(-8deg) scale(0.92); }
+  14% { opacity: 1; transform: translate(-50%, 0) skewX(-8deg) scale(1.03); }
+  85% { opacity: 1; transform: translate(-50%, 0) skewX(-8deg) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -10px) skewX(-8deg) scale(0.96); }
+}
+
+.cric-tv-top-left {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  background: rgba(9, 13, 22, 0.9);
+  border: 1.5px solid rgba(255, 255, 255, 0.16);
+  border-radius: 10px;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+  backdrop-filter: blur(10px);
+  z-index: 9;
+}
+
+.cric-tv-live-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 9px;
+  background: #dc2626;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  border-radius: 6px;
+}
+
+.cric-tv-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  animation: cricLivePulse 1.2s ease-in-out infinite;
+}
+
+.cric-tv-top-btn {
+  border: none;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+
+.cric-tv-top-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.cric-tv-top-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+}
+
+.cric-tv-top-btn.danger {
+  color: #fca5a5;
+}
+
+.cric-tv-top-btn.danger:hover {
+  background: rgba(220, 38, 38, 0.28);
+  color: #ffffff;
+}
+
+.cric-tv-radar {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.cric-tv-speedgun {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  background: linear-gradient(135deg, #090d16 0%, #1e293b 100%);
+  border: 1.5px solid rgba(56, 189, 248, 0.45);
+  border-radius: 10px;
+  color: #f8fafc;
+  font-family: var(--font-display);
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.24);
+}
+
+.cric-tv-speedval {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #38bdf8;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.cric-tv-speedlbl {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #94a3b8;
+  text-transform: uppercase;
+}
+
+.cric-tv-stinger {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translate(-50%, 0) skewX(-8deg);
+  padding: 8px 26px;
+  background: linear-gradient(90deg, #090d16 0%, #1d4ed8 50%, #090d16 100%);
+  border: 2px solid #fbbf24;
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.35);
+  z-index: 10;
+  pointer-events: none;
+  animation: cricStingerIn 1.9s ease forwards;
+}
+
+.cric-tv-stinger.out {
+  background: linear-gradient(90deg, #450a0a 0%, #dc2626 50%, #450a0a 100%);
+  border-color: #ffffff;
+}
+
+.cric-tv-stinger.six {
+  background: linear-gradient(90deg, #1e1b4b 0%, #db2777 50%, #1e1b4b 100%);
+  border-color: #fde047;
+}
+
+.cric-tv-bottom-bar {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.cric-tv-scorebug {
+  display: flex;
+  align-items: stretch;
+  background: rgba(9, 13, 22, 0.94);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-display);
+  pointer-events: auto;
+}
+
+.cric-tv-team-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: linear-gradient(135deg, #0284c7 0%, #1d4ed8 100%);
+  color: #ffffff;
+}
+
+.cric-tv-team-code {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+}
+
+.cric-tv-main-runs {
+  font-size: 1.32rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.cric-tv-overs-pill {
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: rgba(9, 13, 22, 0.42);
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #fde047;
+  font-variant-numeric: tabular-nums;
+}
+
+.cric-tv-meta-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6px 14px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f8fafc;
+}
+
+.cric-tv-meta-top {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #94a3b8;
+  display: flex;
+  gap: 10px;
+}
+
+.cric-tv-meta-top strong {
+  color: #ffffff;
+}
+
+.cric-tv-over-balls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.cric-ball-dot {
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.66rem;
+  font-weight: 800;
+  background: #1e293b;
+  color: #cbd5e1;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cric-ball-dot.boundary {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #60a5fa;
+}
+
+.cric-ball-dot.six {
+  background: #db2777;
+  color: #ffffff;
+  border-color: #f9a8d4;
+}
+
+.cric-ball-dot.wicket {
+  background: #dc2626;
+  color: #ffffff;
+  border-color: #fca5a5;
+}
+
+.cric-ball-dot.extra {
+  background: #d97706;
+  color: #ffffff;
+  border-color: #fde68a;
+}
+
+.cric-tv-controls-dock {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: rgba(9, 13, 22, 0.94);
+  border: 1.5px solid rgba(255, 255, 255, 0.18);
+  border-radius: 10px;
+  box-shadow: 0 12px 34px rgba(15, 23, 42, 0.32);
+  backdrop-filter: blur(12px);
+  pointer-events: auto;
+}
+
+.cric-tv-seg {
+  display: inline-flex;
+  background: #1e293b;
+  padding: 3px;
+  border-radius: 7px;
+  gap: 3px;
+}
+
+.cric-tv-seg-btn {
+  border: none;
+  background: transparent;
+  color: #94a3b8;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 6px 10px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+
+.cric-tv-seg-btn:hover {
+  color: #ffffff;
+}
+
+.cric-tv-seg-btn.active {
+  background: #ffffff;
+  color: #090d16;
+}
+
+.cric-tv-loft-btn {
+  border: 1.5px solid #334155;
+  background: #0f172a;
+  color: #94a3b8;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.cric-tv-loft-btn.on {
+  background: #db2777;
+  border-color: #f472b6;
+  color: #ffffff;
+  box-shadow: 0 0 16px rgba(219, 39, 119, 0.45);
+}
+
+.cric-tv-run-btn {
+  border: none;
+  background: #16a34a;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  padding: 8px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  box-shadow: 0 0 20px rgba(22, 163, 74, 0.45);
+}
+
+.cric-tv-cancel-btn {
+  border: none;
+  background: #dc2626;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 800;
+  padding: 8px 12px;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.cric-360-radar-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(9, 13, 22, 0.94);
+  border: 1.5px solid rgba(56, 189, 248, 0.4);
+  border-radius: 12px;
+  padding: 5px 10px 5px 6px;
+  pointer-events: auto;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.35);
+}
+
+.cric-360-svg {
+  cursor: crosshair;
+  border-radius: 50%;
+  display: block;
+}
+
+.cric-360-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-display);
+}
+
+.cric-360-title {
+  font-size: 0.62rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #38bdf8;
+}
+
+.cric-360-angle {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.cric-360-reset {
+  border: 1px solid #475569;
+  background: #1e293b;
+  color: #cbd5e1;
+  font-family: var(--font-display);
+  font-size: 0.58rem;
+  font-weight: 800;
+  border-radius: 5px;
+  padding: 2px 6px;
+  cursor: pointer;
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .cric-tv-bottom-bar {
+    flex-direction: column;
+    align-items: center;
+  }
+  .cric-tv-team-tab {
+    padding: 6px 10px;
+  }
+  .cric-tv-main-runs {
+    font-size: 1.05rem;
+  }
+}
+
+/* ======================================================
+   METRO RUNNER 3D — SUBWAY SURFERS STYLE UI / UX
+   ====================================================== */
+.sub-hud-top-right {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.sub-score-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sub-mult-badge {
+  background: linear-gradient(180deg, #facc15 0%, #f59e0b 100%);
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  padding: 5px 10px;
+  transform: skewX(-8deg);
+  color: #0f172a;
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 900;
+  box-shadow: 0 3px 0 #0f172a;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub-mult-badge.boosted {
+  background: linear-gradient(180deg, #f472b6 0%, #db2777 100%);
+  color: #ffffff;
+}
+
+.sub-score-capsule {
+  background: linear-gradient(180deg, #090d16 0%, #1e293b 100%);
+  border: 2px solid #0f172a;
+  border-radius: 10px;
+  padding: 5px 16px;
+  transform: skewX(-8deg);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 1.32rem;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 0 #0f172a;
+}
+
+.sub-coin-capsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 2px solid #0f172a;
+  border-radius: 999px;
+  padding: 4px 12px;
+  transform: skewX(-6deg);
+  color: #0f172a;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 0 #0f172a;
+}
+
+.sub-hs-bar-wrap {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  z-index: 8;
+  pointer-events: none;
+}
+
+.sub-hs-pill {
+  background: rgba(9, 13, 22, 0.9);
+  border: 1.5px solid #0f172a;
+  border-radius: 999px;
+  padding: 4px 12px;
+  color: #fde047;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.4);
+}
+
+.sub-hs-track {
+  width: 145px;
+  height: 6px;
+  background: rgba(15, 23, 42, 0.2);
+  border: 1.5px solid #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sub-hs-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #06b6d4, #f59e0b, #db2777);
+  transition: width 0.15s ease-out;
+}
+
+.sub-powers-left {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.sub-power-gauge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.95);
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  padding: 5px 10px;
+  min-width: 148px;
+  box-shadow: 0 3px 0 #0f172a;
+  font-family: var(--font-display);
+}
+
+.sub-power-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.sub-power-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sub-power-name {
+  font-size: 0.65rem;
+  font-weight: 900;
+  color: #0f172a;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.sub-power-bar-bg {
+  width: 100%;
+  height: 5px;
+  background: #e2e8f0;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sub-power-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+
+.sub-guard-alert {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #dc2626;
+  border: 2px solid #0f172a;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 900;
+  padding: 5px 14px;
+  border-radius: 999px;
+  box-shadow: 0 3px 0 #0f172a;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.sub-keys-hint {
+  position: absolute;
+  bottom: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(9, 13, 22, 0.92);
+  border: 2px solid #0f172a;
+  border-radius: 999px;
+  padding: 6px 16px;
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 800;
+  z-index: 8;
+  pointer-events: none;
+  box-shadow: 0 3px 0 rgba(15, 23, 42, 0.35);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   TURBO RACING 3D — PRO MOTORSPORT TELEMETRY HUD
+========================================================= */
+.race-hud-top-left {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  z-index: 9;
+  pointer-events: none;
+}
+
+.race-timing-tower {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(9, 13, 22, 0.94);
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  border-radius: 14px;
+  padding: 8px 12px;
+  color: #f8fafc;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 800;
+  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.28);
+  font-variant-numeric: tabular-nums;
+}
+
+.race-timing-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.race-lap-progress {
+  width: 100%;
+  height: 4px;
+  background: rgba(51, 65, 85, 0.8);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.race-lap-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #38bdf8, #8b5cf6, #ec4899);
+  border-radius: 999px;
+  transition: width 0.1s linear;
+}
+
+.race-lap-badge {
+  background: linear-gradient(135deg, #0284c7, #7c3aed);
+  color: #ffffff;
+  padding: 3px 8px;
+  border-radius: 7px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+}
+
+.race-streak-pill {
+  background: linear-gradient(135deg, #f59e0b, #db2777);
+  color: #ffffff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 900;
+}
+
+.race-hull-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  padding: 7px 11px;
+  min-width: 215px;
+  max-width: 270px;
+  color: #0f172a;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  box-shadow: 0 4px 0 #0f172a;
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.race-hull-strip.hit {
+  border-color: #dc2626;
+  box-shadow: 0 4px 0 #991b1b, 0 0 18px rgba(239, 68, 68, 0.45);
+  transform: scale(1.03);
+}
+
+.race-hull-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.race-hp-val {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.race-hp-bar-track {
+  width: 100%;
+  height: 7px;
+  background: #e2e8f0;
+  border: 1px solid #0f172a;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.race-hp-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.16s ease, background 0.2s ease;
+}
+
+.race-hull-segs {
+  display: flex;
+  gap: 4px;
+}
+
+.race-hull-seg {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: #e2e8f0;
+  border: 1px solid #475569;
+}
+
+.race-hull-seg.ok {
+  background: #10b981;
+  border-color: #047857;
+}
+
+.race-hull-seg.warn {
+  background: #f59e0b;
+  border-color: #b45309;
+}
+
+.race-hull-seg.crit {
+  background: #ef4444;
+  border-color: #991b1b;
+}
+
+.race-controls-top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.race-hud-top-right {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  z-index: 9;
+}
+
+.race-telemetry-banner {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(9, 13, 22, 0.92);
+  border: 1.5px solid #38bdf8;
+  border-radius: 999px;
+  padding: 5px 14px;
+  color: #38bdf8;
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  z-index: 9;
+  pointer-events: none;
+  box-shadow: 0 4px 14px rgba(2, 132, 199, 0.35);
+}
+
+.race-telemetry-banner.draft {
+  border-color: #22d3ee;
+  color: #22d3ee;
+}
+
+.race-telemetry-banner.drift {
+  border-color: #f59e0b;
+  color: #fde047;
+}
+
+.race-telemetry-banner.boost {
+  border-color: #f472b6;
+  color: #f472b6;
+}
+
+.race-telemetry-banner.fire {
+  border-color: #ef4444;
+  background: rgba(127, 29, 29, 0.94);
+  color: #fde047;
+  box-shadow: 0 4px 18px rgba(239, 68, 68, 0.55);
+}
+
+.race-cluster {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(145deg, rgba(9, 13, 22, 0.95), rgba(15, 23, 42, 0.95));
+  border: 2px solid rgba(56, 189, 248, 0.35);
+  border-radius: 18px;
+  padding: 10px 14px;
+  color: #f8fafc;
+  font-family: var(--font-display);
+  z-index: 9;
+  pointer-events: none;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.42);
+}
+
+.race-tach-wrap {
+  position: relative;
+  width: 82px;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.race-tach-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 6px;
+}
+
+.race-gear-val {
+  font-size: 1.45rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #38bdf8;
+}
+
+.race-rpm-lbl {
+  font-size: 0.56rem;
+  font-weight: 800;
+  color: #94a3b8;
+  letter-spacing: 0.08em;
+}
+
+.race-cluster-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 124px;
+}
+
+.race-shift-leds {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 1px;
+}
+
+.race-shift-led {
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: #334155;
+}
+
+.race-shift-led.green { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+.race-shift-led.amber { background: #f59e0b; box-shadow: 0 0 6px #f59e0b; }
+.race-shift-led.red { background: #ec4899; box-shadow: 0 0 8px #ec4899; }
+
+.race-speed-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.race-speed-num {
+  font-size: 1.75rem;
+  font-weight: 900;
+  line-height: 0.95;
+  color: #ffffff;
+}
+
+.race-speed-unit {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #94a3b8;
+}
+
+.race-nitro-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.race-nitro-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #cbd5e1;
+}
+
+.race-nitro-track {
+  width: 100%;
+  height: 7px;
+  background: #1e293b;
+  border: 1px solid #475569;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.race-nitro-fill {
+  height: 100%;
+  transition: width 0.08s linear;
+}
+
+.race-tier-tag {
+  font-size: 0.64rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fbbf24;
+}
+
+.race-damage-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 7;
+  transition: opacity 0.14s ease;
+  box-shadow: inset 0 0 70px 18px rgba(239, 68, 68, 0.78);
+}
+
+.race-speed-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 0.18s ease;
+  box-shadow: inset 0 0 60px 12px rgba(56, 189, 248, 0.36);
+}
+
+.race-start-gantry {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  background: rgba(9, 13, 22, 0.94);
+  border: 2px solid #0f172a;
+  border-radius: 14px;
+  padding: 8px 16px;
+  z-index: 12;
+  pointer-events: none;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35);
+}
+
+.race-gantry-lights {
+  display: flex;
+  gap: 8px;
+}
+
+.race-gantry-bulb {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 1.5px solid #475569;
+}
+
+.race-gantry-bulb.red {
+  background: #ef4444;
+  border-color: #fca5a5;
+  box-shadow: 0 0 12px #ef4444;
+}
+
+.race-gantry-bulb.go {
+  background: #10b981;
+  border-color: #6ee7b7;
+  box-shadow: 0 0 12px #10b981;
+}
+
+.race-gantry-label {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #f8fafc;
+}
+
+.race-radar-card {
+  width: 126px;
+  background: rgba(9, 13, 22, 0.92);
+  border: 1.5px solid rgba(56, 189, 248, 0.42);
+  border-radius: 14px;
+  padding: 7px 8px 8px;
+  color: #f8fafc;
+  font-family: var(--font-display);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.3);
+  pointer-events: none;
+}
+
+.race-radar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.6rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: #94a3b8;
+  margin-bottom: 5px;
+}
+
+.race-radar-map {
+  position: relative;
+  width: 100%;
+  height: 86px;
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.96), rgba(30, 41, 59, 0.92));
+  border: 1px solid #334155;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.race-radar-lane {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  border-left: 1px dashed rgba(148, 163, 184, 0.28);
+}
+
+.race-radar-player {
+  position: absolute;
+  width: 10px;
+  height: 12px;
+  margin-left: -5px;
+  bottom: 6px;
+  border-radius: 3px;
+  background: #38bdf8;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 0 8px #38bdf8;
+}
+
+.race-radar-rival {
+  position: absolute;
+  width: 9px;
+  height: 11px;
+  margin-left: -4.5px;
+  margin-top: -5.5px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+}
+
+.race-radar-pickup {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  border-radius: 50%;
+  box-shadow: 0 0 6px currentColor;
+}
+
+.race-bottom-left {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  z-index: 9;
+}
+
+.race-touch-pad {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid #0f172a;
+  border-radius: 12px;
+  padding: 5px;
+  box-shadow: 0 4px 0 #0f172a;
+  pointer-events: auto;
+}
+
+.race-pad-btn {
+  border: 1.5px solid #0f172a;
+  background: #f8fafc;
+  color: #0f172a;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  touch-action: none;
+  transition: transform 0.08s ease, background 0.1s ease;
+}
+
+.race-pad-btn:active,
+.race-pad-btn.active {
+  background: #0284c7;
+  color: #ffffff;
+  transform: translateY(1px);
+}
+
+.race-pad-btn.nitro {
+  background: #0f172a;
+  color: #38bdf8;
+}
+
+.race-pad-btn.nitro.active,
+.race-pad-btn.nitro:active {
+  background: #ec4899;
+  color: #ffffff;
+}
+
+.race-keys-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(9, 13, 22, 0.88);
+  border: 1.5px solid #0f172a;
+  border-radius: 999px;
+  padding: 4px 11px;
+  color: #e2e8f0;
+  font-family: var(--font-display);
+  font-size: 0.66rem;
+  font-weight: 800;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .race-cluster { padding: 8px 10px; gap: 8px; right: 8px; bottom: 8px; }
+  .race-tach-wrap { width: 64px; height: 64px; }
+  .race-speed-num { font-size: 1.35rem; }
+  .race-keys-hint { display: none; }
+  .race-radar-card { width: 102px; }
+  .race-bottom-left { left: 8px; bottom: 8px; }
+  .race-pad-btn { padding: 6px 8px; font-size: 0.68rem; }
+}
+
+@media (max-width: 640px) {
+  .cric-tv-top-left { max-width: calc(100vw - 120px); flex-wrap: wrap; top: 8px; left: 8px; }
+  .cric-tv-top-btn { font-size: 0.64rem; padding: 4px 7px; }
+  .cric-tv-radar { top: 8px; right: 8px; }
+  .cric-tv-speedgun { padding: 5px 9px; gap: 6px; }
+  .cric-tv-speedval { font-size: 0.85rem; }
+  .cric-tv-stinger { top: 72px; font-size: 0.84rem; padding: 6px 14px; max-width: 92vw; text-align: center; }
+  .cric-tv-bottom-bar { bottom: 8px; left: 8px; right: 8px; gap: 6px; }
+  .cric-tv-controls-dock { flex-wrap: wrap; justify-content: center; max-width: 100%; gap: 6px; padding: 5px 6px; }
+  .cric-360-radar-box { padding: 4px 8px; gap: 6px; }
+
+  .sub-keys-hint { display: none; }
+  .sub-powers-left { top: 8px; left: 8px; }
+  .sub-power-gauge { min-width: 112px; padding: 4px 7px; }
+  .sub-hs-bar-wrap { top: 8px; }
+  .sub-hs-pill { font-size: 0.62rem; padding: 3px 8px; }
+  .sub-hs-track { width: 98px; }
+  .sub-hud-top-right { top: 8px; right: 8px; gap: 4px; }
+  .sub-score-capsule { font-size: 0.98rem; padding: 4px 10px; }
+  .sub-mult-badge { font-size: 0.78rem; padding: 3px 7px; }
+  .sub-coin-capsule { font-size: 0.76rem; padding: 3px 9px; }
+
+  .race-hud-top-left { top: 8px; left: 8px; max-width: calc(100vw - 108px); gap: 5px; }
+  .race-timing-tower { padding: 5px 8px; font-size: 0.66rem; border-radius: 10px; }
+  .race-hull-strip { min-width: 148px; max-width: 196px; padding: 5px 8px; font-size: 0.64rem; }
+  .race-controls-top .arena-white-pill { padding: 4px 8px; font-size: 0.62rem; }
+  .race-hud-top-right { top: 8px; right: 8px; gap: 4px; }
+  .race-radar-card { width: 88px; padding: 4px 5px 5px; border-radius: 10px; }
+  .race-radar-map { height: 60px; }
+  .race-cluster { padding: 6px 8px; gap: 6px; right: 6px; bottom: 6px; border-radius: 14px; }
+  .race-tach-wrap { width: 52px; height: 52px; }
+  .race-gear-val { font-size: 1.1rem; }
+  .race-cluster-stats { min-width: 82px; gap: 3px; }
+  .race-speed-num { font-size: 1.12rem; }
+  .race-bottom-left { left: 6px; bottom: 6px; max-width: 52vw; }
+  .race-touch-pad { padding: 3px; gap: 3px; flex-wrap: wrap; border-radius: 10px; }
+  .race-pad-btn { padding: 5px 6px; font-size: 0.62rem; }
 }

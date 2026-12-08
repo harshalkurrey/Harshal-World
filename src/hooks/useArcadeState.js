@@ -16,6 +16,29 @@ export function useArcadeState() {
   const [notifications, setNotifications] = useState([]);
   const [achievementToasts, setAchievementToasts] = useState([]);
 
+  // Track already-announced achievements outside setState updaters so React StrictMode never fires duplicates
+  const announcedAchRef = useRef(
+    new Set(Array.isArray(state.achievements) ? state.achievements : [])
+  );
+  const timersRef = useRef(new Set());
+
+  const scheduleTimer = useCallback((fn, delay) => {
+    const t = setTimeout(() => {
+      timersRef.current.delete(t);
+      fn();
+    }, delay);
+    timersRef.current.add(t);
+    return t;
+  }, []);
+
+  useEffect(() => {
+    const activeTimers = timersRef.current;
+    return () => {
+      for (const t of activeTimers) clearTimeout(t);
+      activeTimers.clear();
+    };
+  }, []);
+
   // Sync audio & body theme class whenever state changes
   useEffect(() => {
     stateRef.current = state;
@@ -31,60 +54,83 @@ export function useArcadeState() {
     }
   }, [state.theme]);
 
-  const dismissNotification = useCallback((id) => {
-    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, hiding: true } : n)));
-    setTimeout(() => {
-      setNotifications((prev) => prev.filter((n) => n.id !== id));
-    }, 300);
+  const dismissNotification = useCallback(
+    (id) => {
+      setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, hiding: true } : n)));
+      scheduleTimer(() => {
+        setNotifications((prev) => prev.filter((n) => n.id !== id));
+      }, 320);
+    },
+    [scheduleTimer]
+  );
+
+  const dismissAchievementToast = useCallback(
+    (id) => {
+      setAchievementToasts((prev) => prev.map((t) => (t.id === id ? { ...t, hiding: true } : t)));
+      scheduleTimer(() => {
+        setAchievementToasts((prev) => prev.filter((t) => t.id !== id));
+      }, 360);
+    },
+    [scheduleTimer]
+  );
+
+  const clearAllToasts = useCallback(() => {
+    setNotifications([]);
+    setAchievementToasts([]);
   }, []);
 
   const showToast = useCallback(
     (message, type = 'info') => {
-      const id = Date.now() + Math.random();
-      setNotifications((prev) => [...prev, { id, message, type, hiding: false }]);
-      setTimeout(() => dismissNotification(id), 4000);
+      const id = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+      setNotifications((prev) => {
+        if (prev.some((n) => !n.hiding && n.message === message)) return prev;
+        return [...prev.slice(-1), { id, message, type, hiding: false }];
+      });
+      scheduleTimer(() => dismissNotification(id), 3200);
     },
-    [dismissNotification]
+    [dismissNotification, scheduleTimer]
   );
 
-  const showAchievementPopup = useCallback((ach) => {
-    SFX.levelUp();
-    spawnConfetti();
-    const id = Date.now() + Math.random();
-    setAchievementToasts((prev) => [...prev, { id, ...ach, hiding: false }]);
-    setTimeout(() => {
-      setAchievementToasts((prev) => prev.map((t) => (t.id === id ? { ...t, hiding: true } : t)));
-      setTimeout(() => {
-        setAchievementToasts((prev) => prev.filter((t) => t.id !== id));
-      }, 600);
-    }, 4000);
+  const showAchievementPopup = useCallback(
+    (ach) => {
+      SFX.levelUp();
+      spawnConfetti();
+      const id = `${ach.id}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+      setAchievementToasts((prev) => {
+        if (prev.some((t) => t.achId === ach.id)) return prev;
+        return [...prev.slice(-1), { id, achId: ach.id, ...ach, hiding: false }];
+      });
+      scheduleTimer(() => dismissAchievementToast(id), 3400);
+    },
+    [dismissAchievementToast, scheduleTimer]
+  );
+
+  // Safely announce newly unlocked achievements once outside React state updaters
+  useEffect(() => {
+    const unlocked = Array.isArray(state.achievements) ? state.achievements : [];
+    for (const achId of unlocked) {
+      if (!announcedAchRef.current.has(achId)) {
+        announcedAchRef.current.add(achId);
+        const ach = ACHIEVEMENTS_LIST.find((a) => a.id === achId);
+        if (ach) showAchievementPopup(ach);
+      }
+    }
+  }, [state.achievements, showAchievementPopup]);
+
+  // Pure achievement evaluator safe for StrictMode double-calls
+  const computeUnlockedAchievements = useCallback((draft) => {
+    const unlocked = Array.isArray(draft.achievements) ? [...draft.achievements] : [];
+    for (const ach of ACHIEVEMENTS_LIST) {
+      if (unlocked.includes(ach.id)) continue;
+      let hit = false;
+      if (ach.id === 'arcade_rookie' && draft.gamesPlayed >= 10) hit = true;
+      if (ach.id === 'combo_king' && draft.bestCombo >= 15) hit = true;
+      if (ach.id === 'space_commander' && (draft.bestScores?.space || 0) >= 500) hit = true;
+      if (ach.id === 'legendary_gamer' && getRank(draft.xp).name === 'LEGEND') hit = true;
+      if (hit) unlocked.push(ach.id);
+    }
+    return unlocked;
   }, []);
-
-  const evaluateAchievements = useCallback(
-    (draft) => {
-      const unlocked = Array.isArray(draft.achievements) ? [...draft.achievements] : [];
-      const newlyUnlocked = [];
-      for (const ach of ACHIEVEMENTS_LIST) {
-        if (unlocked.includes(ach.id)) continue;
-        let hit = false;
-        if (ach.id === 'arcade_rookie' && draft.gamesPlayed >= 10) hit = true;
-        if (ach.id === 'combo_king' && draft.bestCombo >= 15) hit = true;
-        if (ach.id === 'space_commander' && (draft.bestScores?.space || 0) >= 500) hit = true;
-        if (ach.id === 'legendary_gamer' && getRank(draft.xp).name === 'LEGEND') hit = true;
-        if (hit) {
-          unlocked.push(ach.id);
-          newlyUnlocked.push(ach);
-        }
-      }
-      if (newlyUnlocked.length) {
-        setTimeout(() => {
-          newlyUnlocked.forEach((a) => showAchievementPopup(a));
-        }, 0);
-      }
-      return unlocked;
-    },
-    [showAchievementPopup]
-  );
 
   const updateNameAndAvatar = useCallback((name, avatar) => {
     setState((prev) => ({ ...prev, name, avatar }));
@@ -122,10 +168,10 @@ export function useArcadeState() {
   const recordGameStarted = useCallback(() => {
     setState((prev) => {
       const next = { ...prev, gamesPlayed: prev.gamesPlayed + 1 };
-      next.achievements = evaluateAchievements(next);
+      next.achievements = computeUnlockedAchievements(next);
       return next;
     });
-  }, [evaluateAchievements]);
+  }, [computeUnlockedAchievements]);
 
   const recordBestCombo = useCallback(
     (comboCount) => {
@@ -133,11 +179,11 @@ export function useArcadeState() {
       setState((prev) => {
         if (comboCount <= prev.bestCombo) return prev;
         const next = { ...prev, bestCombo: comboCount };
-        next.achievements = evaluateAchievements(next);
+        next.achievements = computeUnlockedAchievements(next);
         return next;
       });
     },
-    [evaluateAchievements]
+    [computeUnlockedAchievements]
   );
 
   const recordGameResult = useCallback(
@@ -146,7 +192,8 @@ export function useArcadeState() {
       let rankedUpTo = null;
       setState((prev) => {
         const prevBest = prev.bestScores?.[game] || 0;
-        const bestVal = highScoreOverride !== undefined ? Math.max(prevBest, highScoreOverride) : Math.max(prevBest, score);
+        const bestVal =
+          highScoreOverride !== undefined ? Math.max(prevBest, highScoreOverride) : Math.max(prevBest, score);
         const nextBestScores = { ...DEFAULT_BEST_SCORES, ...prev.bestScores, [game]: bestVal };
         const nextLeaderboard = [
           ...prev.leaderboard,
@@ -166,12 +213,12 @@ export function useArcadeState() {
           bestScores: nextBestScores,
           leaderboard: nextLeaderboard,
         };
-        next.achievements = evaluateAchievements(next);
+        next.achievements = computeUnlockedAchievements(next);
         return next;
       });
       return rankedUpTo;
     },
-    [evaluateAchievements]
+    [computeUnlockedAchievements]
   );
 
   const claimDailyReward = useCallback(() => {
@@ -192,6 +239,8 @@ export function useArcadeState() {
   }, [showToast]);
 
   const resetProgress = useCallback(() => {
+    announcedAchRef.current.clear();
+    clearAllToasts();
     setState((prev) => ({
       ...prev,
       xp: 0,
@@ -204,7 +253,7 @@ export function useArcadeState() {
     }));
     SFX.hit();
     showToast('✅ All progress has been reset.', 'success');
-  }, [showToast]);
+  }, [clearAllToasts, showToast]);
 
   return {
     state,
@@ -212,6 +261,8 @@ export function useArcadeState() {
     notifications,
     achievementToasts,
     dismissNotification,
+    dismissAchievementToast,
+    clearAllToasts,
     showToast,
     updateNameAndAvatar,
     updatePlayerName,

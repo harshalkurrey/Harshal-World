@@ -16,7 +16,7 @@ import {
   saveZombieUnlockedLevel,
 } from '../../games/zombieEngine.js';
 import { SFX } from '../../utils/audio.js';
-import { Scene3DErrorBoundary, WhiteStudioLighting } from './Scene3DBase.jsx';
+import { Scene3DErrorBoundary, WhiteStudioLighting, responsiveFov } from './Scene3DBase.jsx';
 import ZombieHUD from './ZombieHUD.jsx';
 
 const MAX_ZOMBIES = 22;
@@ -215,7 +215,7 @@ function ZombieWorldScene({
         turnLeft: Boolean(isDown('q') || isDown('Q')),
         turnRight: Boolean(isDown('e') || isDown('E')),
         jump: Boolean(isDown(' ') || isDown('Space')),
-        fire: Boolean(pointerFireRef.current),
+        fire: Boolean(pointerFireRef.current || isDown('FireTouch')),
       });
 
       for (const ev of events) {
@@ -342,7 +342,10 @@ function ZombieWorldScene({
     const dirY = Math.sin(p.pitch) + p.recoil * 0.018;
     const dirZ = -Math.cos(p.yaw) * cosP;
 
-    const desiredFov = p.scoped ? 58 / Math.max(1.6, p.scopeZoom) : 58;
+    const desiredFov = responsiveFov(
+      p.scoped ? 58 / Math.max(1.6, p.scopeZoom) : 58,
+      state.size
+    );
     if (Math.abs(camera.fov - desiredFov) > 0.1) {
       camera.fov += (desiredFov - camera.fov) * Math.min(1, delta * 14);
       camera.updateProjectionMatrix();
@@ -861,6 +864,7 @@ export default function ZombieShooter3D({
   const localKeysRef = useRef({});
   const pointerFireRef = useRef(false);
   const draggingLookRef = useRef(false);
+  const touchLookRef = useRef(null);
   const damageTimeoutRef = useRef(null);
   const endedRef = useRef(false);
 
@@ -1183,6 +1187,30 @@ export default function ZombieShooter3D({
       onMouseLeave={() => {
         pointerFireRef.current = false;
         draggingLookRef.current = false;
+      }}
+      onTouchStart={(e) => {
+        if (!isCombatActive || e.target.closest('button, .mobile-controls')) return;
+        const touch = e.changedTouches?.[0];
+        if (!touch) return;
+        touchLookRef.current = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
+      }}
+      onTouchMove={(e) => {
+        if (!isCombatActive || !touchLookRef.current) return;
+        const touch = Array.from(e.changedTouches || []).find(
+          (t) => t.identifier === touchLookRef.current.id
+        );
+        if (!touch) return;
+        const dx = touch.clientX - touchLookRef.current.x;
+        const dy = touch.clientY - touchLookRef.current.y;
+        touchLookRef.current.x = touch.clientX;
+        touchLookRef.current.y = touch.clientY;
+        engineRef.current?.rotateAim?.(-dx * 0.0052, -dy * 0.004);
+      }}
+      onTouchEnd={() => {
+        touchLookRef.current = null;
+      }}
+      onTouchCancel={() => {
+        touchLookRef.current = null;
       }}
     >
       <ZombieHUD

@@ -5,3 +5,6 @@ export { createAsteroidEngine } from './asteroidEngine.js';
 export { createWhackEngine } from './whackEngine.js';
 export { createDinoEngine } from './dinoEngine.js';
 export { createZombieEngine } from './zombieEngine.js';
+export { createCricketEngine } from './cricketEngine.js';
+export { createRacingEngine } from './racingEngine.js';
+export { createSubwayEngine } from './subwayEngine.js';

@@ -174,22 +174,21 @@ export default function MobileControls({ activeGame, keysRef, onSliderMove, onSn
         <DPad keysRef={keysRef} />
       </div>
 
-      <div className="mobile-controls" id="mobileZombie">
+      <div className={`mobile-controls${activeGame === 'zombie' ? ' active' : ''}`} id="mobileZombie">
         <DPad keysRef={keysRef} />
         <div
-          style={{
-            position: 'absolute',
-            right: '20px',
-            bottom: '20px',
-            color: 'rgba(15, 23, 42, 0.55)',
-            fontSize: '0.8rem',
-            textAlign: 'right',
-            pointerEvents: 'none',
-          }}
+          className={`mobile-btn mobile-btn-lg${pressedBtn === 'zJump' ? ' pressed' : ''}`}
+          style={{ position: 'absolute', right: '100px', bottom: '24px' }}
+          {...bindKeyTouch('zJump', ' ')}
         >
-          TAP ANYWHERE
-          <br />
-          TO SHOOT
+          ⬆️
+        </div>
+        <div
+          className={`fire-btn${pressedBtn === 'zFire' ? ' pressed' : ''}`}
+          style={{ right: '20px', bottom: '20px' }}
+          {...bindKeyTouch('zFire', 'FireTouch')}
+        >
+          🔥
         </div>
       </div>
 

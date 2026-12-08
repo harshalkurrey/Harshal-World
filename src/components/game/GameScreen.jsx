@@ -13,6 +13,9 @@ const AsteroidDodge3D = lazy(() => import('./AsteroidDodge3D'));
 const WhackABear3D = lazy(() => import('./WhackABear3D'));
 const DinoJump3D = lazy(() => import('./DinoJump3D'));
 const ZombieShooter3D = lazy(() => import('./ZombieShooter3D'));
+const Cricket3DGame = lazy(() => import('./Cricket3DGame'));
+const Racing3DGame = lazy(() => import('./Racing3DGame'));
+const Subway3DGame = lazy(() => import('./Subway3DGame'));
 
 export default function GameScreen({
   visible,
@@ -384,6 +387,55 @@ export default function GameScreen({
                 running={isRunningActive}
                 level={state.level}
                 keysRef={keysRef}
+                onScoreChange={setScore}
+                onLivesTextUpdate={handleLivesTextUpdate}
+                onAddCombo={addCombo}
+                onResetCombo={resetCombo}
+                onFloatText={handleFloatText}
+                onShake={handleShake}
+                onEndGame={handleEndGame}
+              />
+            )}
+            {activeGame === 'cricket' && (
+              <Cricket3DGame
+                active={visible && activeGame === 'cricket'}
+                launchToken={launchToken}
+                paused={paused}
+                running={isRunningActive}
+                level={state.level}
+                onScoreChange={setScore}
+                onLivesTextUpdate={handleLivesTextUpdate}
+                onAddCombo={addCombo}
+                onResetCombo={resetCombo}
+                onFloatText={handleFloatText}
+                onShake={handleShake}
+                onEndGame={handleEndGame}
+              />
+            )}
+            {activeGame === 'racing' && (
+              <Racing3DGame
+                active={visible && activeGame === 'racing'}
+                launchToken={launchToken}
+                paused={paused}
+                running={isRunningActive}
+                level={state.level}
+                onScoreChange={setScore}
+                onLivesTextUpdate={handleLivesTextUpdate}
+                onAddCombo={addCombo}
+                onResetCombo={resetCombo}
+                onFloatText={handleFloatText}
+                onShake={handleShake}
+                onEndGame={handleEndGame}
+              />
+            )}
+            {activeGame === 'subway' && (
+              <Subway3DGame
+                active={visible && activeGame === 'subway'}
+                launchToken={launchToken}
+                paused={paused}
+                running={isRunningActive}
+                level={state.level}
+                prevBestScore={state.bestScores?.subway || 0}
                 onScoreChange={setScore}
                 onLivesTextUpdate={handleLivesTextUpdate}
                 onAddCombo={addCombo}

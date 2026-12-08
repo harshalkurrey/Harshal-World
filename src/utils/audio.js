@@ -177,6 +177,77 @@ export const SFX = {
       setTimeout(() => playTone(1040, 'sine', 0.08, 0.16), 55);
     }
   },
+  batHit: (power = 1) => {
+    playNoiseBurst(0.06, 1750, 'bandpass', 0.34);
+    playSweep(power > 1.2 ? 320 : 240, 95, 'triangle', 0.09, 0.32);
+  },
+  stumpCrash: () => {
+    playNoiseBurst(0.18, 950, 'highpass', 0.44);
+    playSweep(580, 120, 'square', 0.16, 0.28);
+    setTimeout(() => playTone(290, 'triangle', 0.1, 0.22), 70);
+  },
+  crowdCheer: (big = false) => {
+    playNoiseBurst(big ? 0.55 : 0.3, 1200, 'bandpass', big ? 0.28 : 0.16);
+    if (big) {
+      [520, 660, 790].forEach((f, i) => setTimeout(() => playTone(f, 'sine', 0.18, 0.16), i * 85));
+    }
+  },
+  ballWhoosh: () => {
+    playSweep(680, 220, 'sine', 0.12, 0.14);
+  },
+  pitchBounce: () => {
+    playNoiseBurst(0.03, 520, 'lowpass', 0.14);
+  },
+  umpireSignal: (kind = 'extra') => {
+    if (kind === 'out') {
+      playSweep(520, 240, 'triangle', 0.22, 0.24);
+    } else if (kind === 'noball') {
+      playTone(880, 'square', 0.1, 0.16);
+      setTimeout(() => playTone(1120, 'square', 0.14, 0.16), 95);
+    } else {
+      playTone(740, 'sine', 0.12, 0.18);
+      setTimeout(() => playTone(920, 'sine', 0.12, 0.16), 90);
+    }
+  },
+  runComplete: (total = 1) => {
+    const f = 540 + total * 95;
+    playTone(f, 'sine', 0.09, 0.2);
+    setTimeout(() => playTone(f * 1.25, 'sine', 0.1, 0.18), 65);
+  },
+  nitroBoost: () => {
+    playSweep(180, 640, 'sawtooth', 0.22, 0.24);
+    playNoiseBurst(0.24, 900, 'bandpass', 0.2);
+  },
+  tireScreech: () => {
+    playNoiseBurst(0.14, 2400, 'bandpass', 0.18);
+    playSweep(920, 740, 'triangle', 0.12, 0.1);
+  },
+  carCrash: () => {
+    playNoiseBurst(0.28, 450, 'lowpass', 0.52);
+    playSweep(160, 42, 'sawtooth', 0.24, 0.4);
+  },
+  overtakePing: () => {
+    playTone(760, 'sine', 0.07, 0.15);
+    setTimeout(() => playTone(1140, 'sine', 0.08, 0.14), 50);
+  },
+  coinCollect: () => {
+    playTone(980, 'sine', 0.055, 0.16);
+    setTimeout(() => playTone(1320, 'sine', 0.07, 0.14), 38);
+  },
+  laneSwipe: () => {
+    playSweep(320, 560, 'sine', 0.06, 0.13);
+  },
+  rollSlide: () => {
+    playSweep(480, 160, 'triangle', 0.09, 0.16);
+  },
+  stumbleHit: () => {
+    playNoiseBurst(0.14, 520, 'lowpass', 0.32);
+    playSweep(210, 95, 'sawtooth', 0.14, 0.25);
+  },
+  jetpackBoost: () => {
+    playSweep(240, 960, 'sawtooth', 0.2, 0.22);
+    playNoiseBurst(0.18, 1200, 'bandpass', 0.18);
+  },
   hit: () => {
     playTone(200, 'sawtooth', 0.15, 0.3);
     playTone(150, 'sawtooth', 0.1, 0.2);

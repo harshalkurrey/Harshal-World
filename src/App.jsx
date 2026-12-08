@@ -18,6 +18,8 @@ export default function App() {
     notifications,
     achievementToasts,
     dismissNotification,
+    dismissAchievementToast,
+    clearAllToasts,
     showToast,
     updateNameAndAvatar,
     updatePlayerName,
@@ -122,7 +124,11 @@ export default function App() {
       />
 
       <NotificationBox notifications={notifications} onDismiss={dismissNotification} />
-      <AchievementToasts toasts={achievementToasts} />
+      <AchievementToasts
+        toasts={achievementToasts}
+        onDismiss={dismissAchievementToast}
+        onClearAll={clearAllToasts}
+      />
     </>
   );
 }

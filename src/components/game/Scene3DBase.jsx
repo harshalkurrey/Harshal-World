@@ -1,4 +1,33 @@
-import React, { Component } from 'react';
+import React, { Component, useEffect, useRef } from 'react';
+import { useThree } from '@react-three/fiber';
+
+export function responsiveFov(baseFov, size) {
+  if (!size || !size.width || !size.height) return baseFov;
+  const aspect = size.width / size.height;
+  if (aspect >= 1.25) return baseFov;
+  const refTan = Math.tan(((baseFov * Math.PI) / 180) * 0.5) * 1.25;
+  const vertTan = refTan / Math.max(0.56, aspect);
+  const deg = (Math.atan(vertTan) * 2 * 180) / Math.PI;
+  return Math.min(82, Math.max(baseFov, Number(deg.toFixed(2))));
+}
+
+function ResponsiveCameraRig({ enabled = true }) {
+  const camera = useThree((s) => s.camera);
+  const size = useThree((s) => s.size);
+  const baseFovRef = useRef(null);
+
+  useEffect(() => {
+    if (!enabled || !camera?.isPerspectiveCamera) return;
+    if (baseFovRef.current === null) baseFovRef.current = camera.fov;
+    const nextFov = responsiveFov(baseFovRef.current, size);
+    if (Math.abs(camera.fov - nextFov) > 0.1) {
+      camera.fov = nextFov;
+      camera.updateProjectionMatrix();
+    }
+  }, [enabled, camera, size.width, size.height]);
+
+  return null;
+}
 
 export class Scene3DErrorBoundary extends Component {
   constructor(props) {
@@ -52,9 +81,15 @@ export class Scene3DErrorBoundary extends Component {
   }
 }
 
-export function WhiteStudioLighting({ fogNear = 18, fogFar = 48, shadowExtent = 16 }) {
+export function WhiteStudioLighting({
+  fogNear = 18,
+  fogFar = 48,
+  shadowExtent = 16,
+  adaptiveCamera = true,
+}) {
   return (
     <>
+      <ResponsiveCameraRig enabled={adaptiveCamera} />
       <color attach="background" args={['#ffffff']} />
       <fog attach="fog" args={['#ffffff', fogNear, fogFar]} />
       <ambientLight intensity={1.08} color="#ffffff" />

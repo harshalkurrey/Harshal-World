@@ -69,6 +69,7 @@ export default function GameHud({
       <img
         src={ASSETS.logo}
         alt="Logo"
+        className="hud-logo-img"
         style={{
           width: '22px',
           height: '22px',
@@ -79,7 +80,7 @@ export default function GameHud({
       <div className="hud-game-name" id="hudGameName">
         {GAME_NAMES[gameKey] || 'GAME'}
       </div>
-      <div style={{ flex: 1 }} />
+      <div className="hud-spacer" style={{ flex: 1 }} />
       <div className="hud-lives" id="hudLives">
         {renderLives()}
       </div>
@@ -91,7 +92,7 @@ export default function GameHud({
         {comboCount > 1 ? `${comboCount}x COMBO!` : ''}
       </div>
       <div className="hud-right">
-        <div style={{ fontSize: '.75rem', color: 'var(--text2)' }}>SCORE</div>
+        <div className="hud-score-label" style={{ fontSize: '.75rem', color: 'var(--text2)' }}>SCORE</div>
         <div className="hud-score" id="hudScore">
           {score}
         </div>

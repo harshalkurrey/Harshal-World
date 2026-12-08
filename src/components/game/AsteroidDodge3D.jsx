@@ -400,8 +400,16 @@ export default function AsteroidDodge3D({
   return (
     <div
       className="arena-3d-stage"
+      onPointerDown={(e) => {
+        if (!running || paused || e.target.closest('button')) return;
+        const rect = e.currentTarget.getBoundingClientRect();
+        const nx = ((e.clientX - rect.left) / (rect.width || 1) - 0.5) * 2;
+        const nz = ((e.clientY - rect.top) / (rect.height || 1) - 0.5) * 2;
+        engineRef.current?.movePlayerToward?.(nx * ASTEROID_HALF_W, nz * ASTEROID_HALF_D, 0.35);
+      }}
       onPointerMove={(e) => {
-        if (!running || paused || e.buttons !== 1) return;
+        if (!running || paused) return;
+        if (e.pointerType !== 'touch' && e.buttons !== 1) return;
         const rect = e.currentTarget.getBoundingClientRect();
         const nx = ((e.clientX - rect.left) / (rect.width || 1) - 0.5) * 2;
         const nz = ((e.clientY - rect.top) / (rect.height || 1) - 0.5) * 2;

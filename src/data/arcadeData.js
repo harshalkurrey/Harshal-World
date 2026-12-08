@@ -77,6 +77,9 @@ export const GAME_NAMES = {
   dino: 'DINO JUMP',
   zombie: 'ZOMBIE SHOOTER',
   snake: 'SNAKE GAME',
+  cricket: 'CRICKET 3D',
+  racing: 'TURBO RACING 3D',
+  subway: 'METRO RUNNER 3D',
 };
 
 export const THEMES = {
@@ -153,6 +156,30 @@ export const ALL_GAMES = [
     bannerClass: 'banner-snake',
     emoji: '🐍',
   },
+  {
+    id: 'cricket',
+    name: 'CRICKET 3D',
+    desc: 'Unlimited Bat & Swing Bowl in 3D! Hit Sixes, shatter stumps, switch POV & power-ups.',
+    category: 'arcade',
+    bannerClass: 'banner-cricket',
+    emoji: '🏏',
+  },
+  {
+    id: 'racing',
+    name: 'TURBO RACING 3D',
+    desc: 'Unlimited 3D circuit! Drift, Nitro boost, jump ramps, upgrade engine & duel Rival Bosses.',
+    category: 'action',
+    bannerClass: 'banner-racing',
+    emoji: '🏎️',
+  },
+  {
+    id: 'subway',
+    name: 'METRO RUNNER 3D',
+    desc: 'Endless 3-track Subway dash! WASD or Arrows only to Jump, Roll, Surf Trains & dodge.',
+    category: 'action',
+    bannerClass: 'banner-subway',
+    emoji: '🚇',
+  },
 ];
 
 export const SPIN_GAMES = [
@@ -163,6 +190,9 @@ export const SPIN_GAMES = [
   { key: 'dino', name: 'DINO JUMP', emoji: '🦕', color: '#F59E0B' },
   { key: 'zombie', name: 'ZOMBIE SHOOTER', emoji: '🧟', color: '#EF4444' },
   { key: 'snake', name: 'SNAKE GAME', emoji: '🐍', color: '#22c55e' },
+  { key: 'cricket', name: 'CRICKET 3D', emoji: '🏏', color: '#0284c7' },
+  { key: 'racing', name: 'TURBO RACING 3D', emoji: '🏎️', color: '#db2777' },
+  { key: 'subway', name: 'METRO RUNNER 3D', emoji: '🚇', color: '#f59e0b' },
 ];
 
 export const GAME_TUTORIALS = {
